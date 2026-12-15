@@ -1,0 +1,17 @@
+{
+  "name": "director-media-assistant",
+  "version": "0.23.1",
+  "directorRelease": {
+    "build": 64
+  },
+  "private": true,
+  "type": "module",
+  "description": "本机优先的导演创作工具箱，含独立影片分镜App入口",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "check": "node --check src/server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
