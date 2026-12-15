@@ -1,0 +1,45 @@
+button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visible, pre:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 3px;
+}
+.sidebar { overflow-y: auto; }
+.copy-header { align-items: center; flex-wrap: wrap; }
+.copy-header h1 { font-size: clamp(22px, 2.2vw, 30px); }
+.copy-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.copy-notice { display: flex; gap: 14px; align-items: center; background: var(--accent-dark); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 20px; font-size: 14px; }
+.copy-notice > span svg { width: 24px; color: var(--accent); }
+.copy-notice > div { flex: 1; }
+.copy-notice p { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 6px 0 0; }
+.copy-layout { display: grid; grid-template-columns: 170px minmax(220px, .8fr) minmax(300px, 1.5fr); gap: 14px; align-items: stretch; }
+.copy-stages { display: flex; flex-direction: column; gap: 5px; }
+.copy-stage { display: flex; align-items: center; gap: 9px; min-height: 45px; text-align: left; border: 1px solid transparent; background: transparent; border-radius: 10px; padding: 8px 10px; cursor: pointer; font-size: 13px; }
+.copy-stage > span { color: var(--muted); font-size: 11px; }
+.copy-stage svg { width: 13px; margin-left: auto; }
+.copy-stage:hover, .copy-stage.active { background: var(--accent-dark); border-color: var(--line); color: var(--accent); }
+.copy-files, .copy-reader, .copy-composer { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.copy-panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.copy-panel-heading h2, .copy-panel-heading h3 { font-size: 16px; margin: 0; overflow-wrap: anywhere; }
+.copy-panel-heading > span { color: var(--muted); font-size: 12px; }
+.copy-description { color: var(--muted); font-size: 13px; line-height: 1.65; margin: 8px 0 12px; }
+.copy-file-list { max-height: 460px; overflow: auto; padding: 3px; }
+.copy-file { width: 100%; display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 12px; border: 1px solid transparent; border-radius: 9px; background: transparent; cursor: pointer; margin-bottom: 5px; }
+.copy-file:hover, .copy-file.active { border-color: var(--line-strong); background: var(--panel-high); }
+.copy-file strong { font-size: 14px; overflow-wrap: anywhere; line-height: 1.6; }
+.copy-file span, .copy-file time { font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+.copy-file.active strong { color: var(--accent); }
+.copy-empty { font-size: 14px; line-height: 1.8; color: var(--muted); padding: 25px 5px; }
+.copy-reader { display: flex; flex-direction: column; }
+.copy-reader-empty { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 260px; }
+.copy-reader-empty svg { width: 44px; color: var(--accent); }
+.copy-reader-empty h3 { font-size: 18px; }
+.copy-reader-empty p { margin-top: 0; font-size: 14px; color: var(--muted); line-height: 1.8; }
+.copy-document { white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; max-height: 490px; font: 15px/1.9 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; margin: 18px 0 0; padding: 4px; }
+.copy-composer { margin-top: 20px; padding: 22px; }
+.copy-compose-fields { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 20px; margin: 12px 0 16px; }
+.copy-composer label { display: block; font-size: 14px; margin-bottom: 9px; }
+.copy-composer select, .copy-composer textarea { width: 100%; background: var(--bg); border: 1px solid var(--line-strong); color: var(--text); padding: 12px; border-radius: 9px; font: inherit; font-size: 14px; line-height: 1.7; }
+.copy-composer textarea { resize: vertical; }
+.copy-prompt { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 18px; }
+.copy-prompt textarea { margin-top: 12px; }
+@media (min-width: 1800px) { .tool-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1200px) { .copy-layout { grid-template-columns: 150px minmax(0, 1fr); } .copy-reader { grid-column: 1 / -1; } .copy-file-list { max-height: 340px; } }
+@media (max-width: 760px) { .copy-layout, .copy-compose-fields { grid-template-columns: minmax(0, 1fr); } .copy-stages { display: grid; grid-template-columns: 1fr 1fr; } .copy-notice { flex-wrap: wrap; } }

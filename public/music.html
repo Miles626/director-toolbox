@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>音乐工作台</title><link rel="stylesheet" href="music.css"></head><body>
+<main>
+<header><div><span class="eyebrow">SOUND LIBRARY</span><h1>为画面找音乐</h1></div><div class="row"><button data-act="reference">＋ 参考音频 / 视频</button><button id="scoreToggle">配乐项目 · Codex</button><button data-act="scan" id="update">↻ 更新音乐库</button><button data-act="folder" class="accent">添加音乐目录</button></div></header>
+<section id="scoreDesk" hidden>
+<div class="row"><strong>配乐项目</strong><select id="scoreSelect" aria-label="切换配乐项目"></select><input id="scoreTitle" placeholder="影片名称" maxlength="80"><button id="scoreAdd">＋ 新建项目</button><button id="saveScore" class="accent" hidden>保存项目</button></div>
+<p id="scoreState" role="status"></p>
+<div id="deskContent" hidden><div class="scoreColumns">
+<div id="scoreLocal"><div id="scoreTabs" class="row"></div><div data-page="0"><div class="row between"><strong>01　参考片查原曲</strong><button data-act="reference">选择参考文件</button></div>
+<p class="small">在下方轨道选择 0.5–180 秒，再用选段查原曲。自动保留原声、音乐、对白与音效。</p>
+<button id="jumpTrack">前往下方轨道 ↓</button><div id="nowScore"></div><div class="row"><button id="dualMatch" class="accent">分轨并查原曲</button><button id="recheckScore" hidden>用原选段重新查找</button></div>
+<div id="scoreJob" class="small"></div><div id="trackScore"></div>
+</div><div data-page="1" hidden><h3>02　让音乐跟上关键句</h3>
+<label>解说文案<textarea data-note id="scriptScore" rows="3" placeholder="粘贴目标片文案。每句可点选，时间按参考选段起点计算。"></textarea></label>
+<div id="phrases"></div>
+<label>关键句<textarea id="cueLine" rows="2" data-note placeholder="例如　如何一次次超越自我，持续焕发新生？"></textarea></label>
+<div class="row scoreNums"><label>起点秒 <input id="cueStart" data-note type="number" min="0" step=".1" value="0"></label><label>终点秒 <input id="cueEnd" data-note type="number" min="0" step=".1" value="10"></label><button id="keepCue">记住时码</button></div>
+<p class="small">每句首次使用需校准时码，复听时前后各留 2 秒。参考对白仅限内部对照。</p>
+<div class="row"><button id="cueRaw">循环原声</button><button id="cueMusic">循环音乐</button><button id="cueFx">循环音效</button><button id="cueStop">停止</button><span id="cueRead"></span></div>
+<div class="row"><button id="derive">分析关键句</button><button id="suggest">起草创作单</button><button id="dongmao">填入东贸试排示例</button></div>
+<div class="instrumentReview" id="scoreTimbre"></div>
+<div class="scorePair"><label>参考中听到的特征<textarea rows="7" data-note id="observed"></textarea></label><label>导演希望改成什么<textarea rows="7" data-note id="direction" placeholder="最像哪几秒？想让观众感受到什么？"></textarea></label></div>
+<div class="scorePair"><label>必须保留<textarea id="retain" data-note rows="2"></textarea></label><label>需要避免<textarea id="avoid" data-note rows="2"></textarea></label></div>
+<label>音乐与剪辑音效的分工<textarea id="soundDesign" data-note rows="2" placeholder="哪些来自配乐，哪些在剪辑时补"></textarea></label>
+</div><div data-page="2" hidden><h3>03　Suno 创作单</h3>
+<div class="row scoreNums"><label>试排 BPM <input id="tempoScore" type="number" data-note value="80" min="20" max="320"></label><label>每小节拍数 <input type="number" id="beatsScore" data-note value="4" min="1" max="16"></label><label>目标秒 <input type="number" id="goalScore" data-note min="1" value="50"></label></div>
+<div class="instrumentReview" id="styleTimbre"></div>
+<label>Styles · 可编辑<textarea rows="5" data-note id="stylesScore"></textarea></label>
+<label>Exclude<textarea rows="2" data-note id="excludeScore"></textarea></label>
+<div role="status" id="conflict"></div>
+<div class="row"><button id="copyStyle">复制 Styles</button><button id="copyExclude">复制排除项</button><button id="toChat">放入对话草稿</button><button id="takeReply">取回最新回复</button></div>
+<p class="small">本地检查覆盖常见无鼓区间、情绪与人声冲突。试排时码需按实际画面确认。草稿可检查后手动发送。</p>
+</div><div data-page="3" hidden><h3>04　Suno 网页交接</h3>
+<div class="row"><label>方式 <select id="genMode" data-note><option>Cover</option><option>Inspo</option><option>纯文字</option></select></label>
+<label>版本 <input id="genModel" size="10" data-note placeholder="如 v6"></label></div>
+<div class="row scoreNums"><label>音频影响 <input id="audioPower" value="62" type="number" min="0" max="100" data-note></label><label>风格影响 <input id="stylePower" value="87" type="number" min="0" max="100" data-note></label><label>变化度 <input id="variation" value="22" type="number" min="0" max="100" data-note></label></div>
+<p class="small">默认参考东贸第三轮试排。请在网页核对实际可用模式和参数。只用文字可不交接音频。</p>
+<label>本轮只改什么<input data-note id="changeOne" placeholder="如第二组重音向上回答"></label>
+<label>已上传的参考链接或名称<input data-note id="oldUpload" placeholder="可复用，不必重复上传"></label>
+<div class="row"><label><input type="checkbox" id="canUpload"> 已确认有权上传本次参考</label><label><input type="checkbox" id="canSpend"> 同意在网页试做本轮</label></div>
+<div class="row"><button id="packScore" class="accent">准备本轮交接</button><a href="https://suno.com/create" target="_top" rel="noopener noreferrer">打开 Suno 创作页 ↗</a>
+<a href="https://suno.com/library" target="_top" rel="noopener noreferrer">核对曲库 ↗</a></div>
+<p class="small">工作台不会上传、扣费或读取账号。按交接单在网页完成操作。验证或超时后先检查曲库。</p>
+<div id="roundList"></div>
+</div><div data-page="4" hidden><h3>05　候选对听与选定</h3>
+<p class="small">选择已下载的音频，或在下方列表点选曲目。等响对听按同一片段的平均电平近似对齐，保留动态。旁白增益固定。</p>
+<div class="row"><button data-act="reference">导入候选或配音</button><button id="useVoice">当前素材作目标干声</button><button id="resetVoice">恢复参考对白</button></div>
+<p id="voiceInfo"></p>
+<label>本轮 / 来源 <select id="pickRound"></select></label>
+<div class="row"><input id="songLink" placeholder="作品链接或曲目编号"><button id="addCandidate">当前曲目加入对听</button></div>
+<div class="row"><label><input type="checkbox" id="mixVoice"> 叠加同一句旁白</label><button id="mixRef">参考音乐</button><button id="endMix">停止对听</button></div>
+<p id="mixRead" role="status"></p><div id="candidates"></div>
+<label>发行许可和使用范围<textarea id="licenseScore" data-note rows="2" placeholder="单独核实授权、下载记录和可用范围"></textarea></label>
+<p class="small">只有你明确选定的曲目才可复制到本机「自制配乐」并加入检索，不改外置盘和原文件。</p>
+</div></div>
+<aside><div class="row between"><strong>Codex 配乐顾问</strong><button id="connectScore">连接 Codex</button></div>
+<p id="chatStatus"></p><div id="binding"></div><p class="small" id="chatInfo">新建或关联一条 Codex 对话，在两个窗口间接续。需要联网并使用账号额度，音频不会随消息发送。</p>
+<div id="chatTools" hidden>
+<div id="boundChat"><button id="newScoreThread" class="accent">新建对话</button>
+<div class="row"><input id="threadTerm" placeholder="已有对话关键词"><button id="findScore">查找并绑定</button></div><div id="linkHits"></div></div>
+<div id="talk" hidden>
+<div id="historyScore"></div><textarea data-note id="chatDraft" rows="4" placeholder="只发送这里的文字。可先修改，再确认发送。"></textarea>
+<div class="row"><button class="accent" id="sendScore">发送</button><button id="checkScore">刷新</button><button id="cancelScore" hidden>停止回复</button><button id="unlinkScore">解除绑定</button></div></div><button id="disconnectScore">断开连接</button></div></aside>
+</div></div></section>
+<form id="find"><span>⌕</span><input type="search" id="query" placeholder="描述画面或听感，例如「人物访谈，轻柔的钢琴，后半段有希望感」" autocomplete="off"><select id="scope" aria-label="搜索范围"><option value="mixed">听感与文件</option><option value="names">文件名与目录</option></select><button class="accent">搜索</button></form>
+<div class="row quick"><button data-q="轻柔钢琴 适合解说">解说下的琴声</button><button data-q="科技感 有脉冲">科技脉冲</button><button data-q="紧张 悬疑">悬疑推进</button><button data-q="辽阔 壮阔 弦乐">开阔弦乐</button><button data-act="tones">♫ 认识音色</button><button data-act="xml">读 FCPXML</button><input id="xml" type="file" accept=".xml,.fcpxml" hidden><button data-act="sources">目录与索引</button></div>
+<div id="catalogStatus" hidden>
+  <div class="analysis-overview">
+    <div id="analysisRing" role="progressbar" aria-label="声音分析进度" aria-valuemin="0" aria-valuemax="100">
+      <svg viewBox="0 0 72 72" aria-hidden="true">
+        <circle cx="36" cy="36" r="32"></circle>
+        <circle id="analysisArc" cx="36" cy="36" r="32" transform="rotate(-90 36 36)" stroke-dasharray="0 202"></circle>
+      </svg>
+      <strong id="analysisPercent">—</strong>
+    </div>
+    <div class="analysis-current">
+      <div><b>声音分析</b><span id="analysisState"></span></div>
+      <small id="analysisFile"></small>
+    </div>
+    <dl class="analysis-stats">
+      <div><dt>已收录</dt><dd id="catalogCount"></dd></div>
+      <div><dt>已完成</dt><dd id="readyCount"></dd></div>
+      <div><dt>待分析</dt><dd id="pendingCount"></dd></div>
+      <div><dt>待核对</dt><dd id="failedCount"></dd></div>
+    </dl>
+    <div class="analysis-controls">
+      <button type="button" data-act="hold" id="analysisHold">暂停声音分析</button>
+      <small id="analysisSchedule"></small>
+    </div>
+  </div>
+  <p id="analysisWarning" hidden></p>
+</div><div id="progress" role="status"></div><div id="notice" role="alert" hidden></div>
+<article>
+<section class="catalog"><nav><button data-mode="all" class="on">音乐库</button><button data-mode="refs">参考与分轨</button><button data-mode="fav">收藏</button><button data-mode="dupes">重复</button></nav><div id="kinds" class="row"><button data-kind="music">配乐</button><button data-kind="sfx">音效</button><button data-kind="both">全部</button></div><div id="summary"></div><div id="list"></div><div class="row pager"><button data-act="prev">上一页</button><small id="count"></small><button data-act="next">下一页</button></div></section>
+<section id="studio"><div id="intro"><svg viewBox="0 0 460 162" width="100%" aria-hidden="true" id="introArt"></svg><h2>从一段你喜欢的声音开始</h2><p id="welcome">添加文件夹，按声音搜索本地素材。也可以单独选择一段配乐或成片，查看音色和情绪，生成 Suno 创作单。</p><button data-act="reference" class="accent">选择参考文件</button><p class="small">文件仅在本机分析，原始素材保持不变</p></div>
+<div id="editor" hidden><div class="row between"><b class="eyebrow" id="type"></b><div class="row"><button data-act="fav" id="heart"></button><button data-act="reveal">Finder 定位</button><button data-act="path">复制路径</button></div></div><h2 id="name"></h2><div id="meta"></div>
+<div class="player"><canvas id="wave" role="slider" tabindex="0" aria-label="点击定位，拖动选取范围"></canvas><div class="row"><button id="play" data-act="play">▶ 播放</button><strong id="clock"></strong><label><input id="loop" type="checkbox"> 循环选段</label><button data-act="reset">整首</button></div></div>
+<div class="row range"><label>入点 <input id="in" type="number" min="0" step=".1"></label><label>出点 <input id="out" type="number" min="0" step=".1"></label><small>秒 · 在波形上拖选</small><button data-act="range">试听选段</button><button data-act="copyTime">复制时间码</button><button data-act="fcpxml">导出选段 FCPXML</button></div>
+<div class="row tools"><button data-act="similar" class="accent">找相似片段</button><button data-act="match">查找原曲</button><button data-act="split">分离三轨</button><button data-act="report">解析与 Suno</button></div>
+<div id="matches"></div><div id="info"></div>
+<details open><summary>声音时间线 <span>· 约 10 秒一窗，点击回听</span></summary><div id="timeline"></div></details>
+<label for="note">我的标记与修正</label><div class="row"><input id="note" placeholder="例如：片尾备选、实际是大提琴" maxlength="1000"><button data-act="note">保存</button></div><div id="copies"></div>
+</div></section></article>
+</main><dialog id="modal"><div class="row between"><h2 id="modalTitle"></h2><button data-act="close" aria-label="关闭">✕</button></div><div id="body"></div></dialog><div id="toast" role="status" hidden></div>
+<script type="module" src="/music.js"></script></body></html>
