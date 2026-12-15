@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>字幕交接 · 导演工具箱</title>
+  <link rel="stylesheet" href="/subtitle-bridge.css">
+</head>
+<body>
+<main>
+  <header><span aria-hidden="true">▤</span><div><h1>字幕交接</h1><p>Final Cut ↔ 导演工具箱</p><p class="hint" data-app-version aria-label="导演工具箱版本">正在读取版本…</p></div></header>
+  <div class="actions">
+    <button id="send-frame" type="button">发送当前帧</button>
+    <button id="send-audio" type="button">发送音频</button>
+    <button id="return-subtitles" type="button" title="将工作台已保存的字幕回传到 Final Cut 来源工程">回传字幕</button>
+  </div>
+  <section id="audio-folder" hidden aria-labelledby="folder-heading">
+    <h2 id="folder-heading">本次音频 · 保存位置</h2>
+    <p>当前 Final Cut 项目：<strong id="audio-source"></strong></p>
+    <p id="folder-note"></p>
+    <p>自动方案将在下列位置建立“字幕”子目录：</p><p id="audio-path" class="path"></p>
+    <div class="actions folder-actions"><button id="folder-auto" type="button">自动创建并继续</button><button id="folder-manual" type="button">手动选择／新建文件夹</button></div>
+    <button id="folder-cancel" type="button">取消本次发送</button>
+    <button id="folder-forget" type="button" hidden>清除上次目录记忆</button>
+    <p class="hint">若资源库放在 Edit 等子文件夹，而你希望字幕放在影片总目录，请手动选择。不会写入 .fcpbundle 内部，也不会默认沿用测试目录。</p>
+  </section>
+  <p id="status" role="status" aria-live="polite">新项目：先在 Final Cut 用 I / O 选取范围，点击“发送音频”，在这里确定保存目录。无需先去工作台建工程。</p>
+  <details id="existing-projects" open>
+    <summary>已有字幕工程 · 用于当前帧接收和字幕回传</summary>
+    <label>选择对应的字幕工程<select id="project"><option value="">请选择字幕工程…</option></select></label>
+    <div class="history-tools"><button id="refresh" type="button">刷新工程</button><button id="delete-project" type="button" disabled>删除所选字幕工程</button></div><p id="project-info"></p>
+    <p class="hint">删除只进入字幕工作台回收站，可恢复；不删除素材、FCP 工程或时间线上的字幕。</p>
+  </details>
+  <details>
+    <summary>目录历史 · 管理记录</summary>
+    <p class="hint">“移除记录”只从本工具隐藏该目录及其工程列表，不删除磁盘文件。重新登记同一目录即可找回。</p>
+    <div id="workspace-history"></div>
+  </details>
+  <details>
+    <summary>这三个按钮做什么？</summary>
+    <p>发送当前帧：接收 FCP 当前项目的实际画面，供独立工作台摆放字幕，不新增遮幅。</p>
+    <p>发送音频：核对当前 FCP 项目后，在本面板选择自动创建或手动选择／新建影片文件夹，自动建立字幕工程并接收选区音频。再次使用会显示该项目上次的目录，仍可更改；接收成功后才打开工作台。不会覆盖旧字幕，不自动上传听悟。</p>
+    <p>回传字幕：将工作台已保存的字幕回传到 Final Cut 来源工程，一句一个独立紫色标题，不带视频和遮幅，不包装成故事情节或复合片段。暂时借用剪贴板，完成后恢复；已有工具箱字幕时阻止重复叠加。</p>
+    <p>工作台底部的“发送字幕到当前工程”与这里的“回传字幕”执行同一功能，使用其中一个即可，不需要两边各点一次。</p>
+    <p>编辑、音频听校和字体样式在独立工具箱完成。完整项目副本放在工作台的高级选项，不自动上传任何素材。</p>
+  </details>
+</main>
+<dialog id="history-confirm" aria-labelledby="history-question"><p id="history-question"></p><div class="history-tools"><button id="history-no" type="button">取消</button><button id="history-yes" type="button">确认</button></div></dialog>
+<script type="module" src="/subtitle-bridge.js"></script>
+<script type="module" src="/app-release.js"></script>
+</body>
+</html>

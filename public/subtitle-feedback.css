@@ -1,0 +1,25 @@
+.file-intake{width:100%;min-width:0;padding:12px 14px;border:1px solid var(--section-line);border-radius:9px;background:var(--field)}
+.file-intake strong{display:block;margin:8px 0 2px;overflow-wrap:anywhere;color:var(--text)}
+.file-intake .badge{display:inline-block;background:var(--panel)}
+.file-intake.is-saved{border-left:3px solid var(--accent)}
+.file-intake input[hidden]{display:none!important}
+.file-intake button{margin-top:6px}
+.task-progress{padding:12px 14px;margin:10px 0;border:1px solid var(--section-line);border-radius:9px;background:var(--field)}
+.task-progress strong{font-size:13px;font-weight:600}
+.task-progress progress{display:block;width:100%;height:10px;margin:10px 0;accent-color:var(--accent)}
+.task-progress .caption{font-variant-numeric:tabular-nums;line-height:1.7}
+.position-summary{border-left:3px solid var(--section-line);padding:8px 12px;background:var(--field);border-radius:5px}
+.speech-review-tools{padding:12px 14px;border:1px solid var(--section-line);border-radius:9px;background:var(--panel);margin-bottom:10px}
+.speech-counts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.speech-tag{display:inline-block;padding:3px 9px;border:1px solid var(--section-line);border-radius:6px;background:var(--panel-alt);font-size:12px;font-weight:600;color:var(--text)}
+.speech-tag[data-role="dialogue"]{background:var(--panel)}
+.speech-tag[data-role="uncertain"]{border-style:dashed;font-weight:400}
+.speech-type-heading,.speech-type-cell{min-width:150px;width:160px}
+.speech-type-cell select{margin-top:7px;min-width:130px;font-size:13px}
+.comparison-dialog{max-width:820px}
+.comparison-summary{font-weight:600;border-bottom:1px solid var(--section-line);padding-bottom:12px}
+.comparison-types{padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--field);margin:12px 0}
+.comparison-types summary,.comparison-evidence summary{font-size:13px;color:var(--muted)}
+.comparison-evidence{margin:12px 0}
+.comparison-empty{padding:14px;border:1px solid var(--section-line);border-radius:8px;background:var(--field)}
+.history-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--section-line)}.history-row span{min-width:0;flex:1;overflow-wrap:anywhere;font-size:12px}.history-row button{flex:none;padding:6px 8px;font-size:12px}

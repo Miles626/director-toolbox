@@ -1,25 +1,27 @@
-# 导演工具箱 · Director Toolbox
-
-[简体中文](#简体中文) · [English](#english)
+# 导演工具箱核心 · Director Toolbox Core
 
 ## 简体中文
 
-导演工具箱是一套为导演和小型影视团队设计的 macOS 创作工作台。以本机工作为主，把策划、文案、分镜、素材检索、配音和字幕放在一个入口里，各模块的项目文件仍可分开管理。
+这是导演工具箱的本机入口和 Web 工作台代码，不是办公室 Mac 的整机工程副本。当前候选不随包安装推理模型、分镜复刻的第三方代码、语音运行时、Final Cut 扩展或客户项目。模块菜单可能仍显示这些可选工作台。
 
-- **策划与文案**：从项目简报起稿，保留草稿和正式版本。
-- **分镜与参考**：整理镜头计划、参考画面和交付材料。
-- **素材检索**：给本地素材建索引，用画面描述或文字线索查找片段。
-- **配音与字幕**：按需使用本机语音合成、校对字幕，并为 Final Cut Pro 准备导出文件。
+### 开发预览
 
-**发布状态：** 本仓库目前只有项目说明。首个源码版本正在整理中，暂未提供安装包。发布时会补上安装步骤、模块要求、已知限制和许可证。客户工程、原始素材、模型权重、运行缓存和账号密钥不随源码发布。
+macOS，Node.js 20 或以上。建议把开发数据放在新目录，以免与已安装的正式版共用状态：
+
+```sh
+DIRECTOR_DATA_ROOT="$HOME/Documents/DirectorToolboxDev" PORT=14312 npm start
+```
+
+访问 http://127.0.0.1:14312 。已核验隔离目录中的首页返回 HTTP 200；尚未验证各独立工作台或原生 App 的完整工作流。可选 AI 服务要自己配置，不要把密钥加到 Git。
 
 ## English
 
-Director Toolbox is a local-first macOS workspace for film directors and small production teams. It brings planning, writing, storyboards, footage search, voice-over, and subtitles into one launcher while keeping project files separate.
+This candidate contains the local launcher and web workspace code, not a copy of the production machine. It does not bundle inference models, the third-party video replication code, speech runtimes, the Final Cut extension, or client projects. The launcher may still list optional modules.
 
-- **Planning and writing:** Start from a brief and keep drafts separate from approved revisions.
-- **Storyboards and references:** Organize shots, reference images, and delivery materials.
-- **Footage search:** Index local media and find clips using visual descriptions or text clues.
-- **Voice-over and subtitles:** Optionally generate speech locally, review subtitles, and prepare exports for Final Cut Pro.
+For a development preview on macOS with Node.js 20 or newer, run the command above and open http://127.0.0.1:14312 . The home page returned HTTP 200 with isolated data; end-to-end module workflows and the native app have not been validated. Configure optional AI services separately and never commit credentials.
 
-**Release status:** This repository currently contains the project overview only. The first source release is being prepared; no installer is available yet. Setup steps, module requirements, known limitations, and license information will accompany the release. Client projects, original footage, model weights, caches, and credentials will not be included.
+## 许可证 / License
+
+原创核心采用 [MIT](LICENSE)。第三方组件不随本仓库分发。
+
+The original core is licensed under [MIT](LICENSE). Third-party modules are not distributed with this repository.
